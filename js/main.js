@@ -230,7 +230,6 @@ function initStatusRegions() {
 let currentCategory = 'all';
 let currentSort = 'default';
 let currentSearch = '';
-let cartCount = 0;
 let cartListenerAttached = false;
 
 // ===============================
@@ -316,6 +315,7 @@ function renderProductCard(item) {
   cartButton.type = 'button';
   cartButton.textContent = '+';
   cartButton.dataset.product = item.title;
+  cartButton.dataset.productId = item.id;
   cartButton.setAttribute('aria-label', `Добавить ${item.title} в корзину`);
 
   footer.appendChild(priceBlock);
@@ -328,6 +328,14 @@ function renderProductCard(item) {
 
   article.appendChild(media);
   article.appendChild(body);
+
+  // Сердечко «в избранное» — в левом верхнем углу карточки.
+  const favoriteButton = document.createElement('button');
+  favoriteButton.className = 'product-card__fav';
+  favoriteButton.type = 'button';
+  favoriteButton.dataset.productId = item.id;
+  setFavoriteButtonState(favoriteButton, isFavorite(item.id));
+  article.appendChild(favoriteButton);
 
   // Бейдж.
   if (item.badge) {
@@ -407,18 +415,77 @@ function renderCatalog() {
 }
 
 // ===============================
-// Корзина: счётчик и toast
+// Корзина: хранение в localStorage
 // ===============================
+const CART_STORAGE_KEY = 'byteshop-cart';
+
+// Читаем корзину: массив объектов вида { id, qty }.
+function getCart() {
+  try {
+    const rawCart = localStorage.getItem(CART_STORAGE_KEY);
+    const parsedCart = JSON.parse(rawCart);
+
+    if (!Array.isArray(parsedCart)) return [];
+
+    return parsedCart
+      .filter((item) => item && Number.isInteger(Number(item.id)) && Number(item.qty) > 0)
+      .map((item) => ({ id: Number(item.id), qty: Number(item.qty) }));
+  } catch (error) {
+    return [];
+  }
+}
+
+// Сохраняем корзину в localStorage.
+function saveCart(items) {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+}
+
+// Добавляем товар в корзину или увеличиваем количество.
+function addToCart(id) {
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId)) return;
+
+  const items = getCart();
+  const existingItem = items.find((item) => item.id === productId);
+
+  if (existingItem) {
+    existingItem.qty += 1;
+  } else {
+    items.push({ id: productId, qty: 1 });
+  }
+
+  saveCart(items);
+}
+
+// Общее количество единиц товара в корзине.
+function getCartCount() {
+  return getCart().reduce((sum, item) => sum + item.qty, 0);
+}
+
+// Общая стоимость корзины с учётом скидок.
+function getCartTotal() {
+  return getCart().reduce((sum, cartItem) => {
+    const item = products.find((productItem) => productItem.id === cartItem.id);
+
+    if (!item) return sum;
+
+    return sum + calculateFinalPrice(item.price, item.discountPercent) * cartItem.qty;
+  }, 0);
+}
+
+// Счётчик в шапке считаем по данным из localStorage.
 function updateCartCount() {
+  const count = getCartCount();
   const counters = document.querySelectorAll('[data-cart-count]');
 
   counters.forEach((el) => {
-    el.textContent = cartCount;
+    el.textContent = count;
   });
 
-  // Число спрятано от скринридера, поэтому количество передаём в имени кнопки.
-  document.querySelectorAll('.site-header__cart').forEach((button) => {
-    button.setAttribute('aria-label', `Корзина, товаров: ${cartCount}`);
+  // Число спрятано от скринридера, поэтому количество передаём в имени ссылки.
+  document.querySelectorAll('.site-header__cart').forEach((link) => {
+    link.setAttribute('aria-label', `Корзина, товаров: ${count}`);
   });
 }
 
@@ -449,12 +516,186 @@ function attachCartButtons() {
 
     if (!button || button.disabled) return;
 
+    const productId = Number(button.dataset.productId);
     const productName = button.dataset.product || 'Товар';
 
-    cartCount += 1;
+    if (!Number.isInteger(productId)) return;
+
+    addToCart(productId);
     updateCartCount();
     showToast(`«${productName}» добавлен в корзину`);
   });
+}
+
+// ===============================
+// Страница корзины (cart.html)
+// ===============================
+
+// Карточка одной позиции: миниатюра, ссылка, цена, количество, сумма, удаление.
+function renderCartItem(cartItem) {
+  const item = products.find((productItem) => productItem.id === cartItem.id);
+
+  if (!item) return null;
+
+  const unitPrice = calculateFinalPrice(item.price, item.discountPercent);
+
+  const row = document.createElement('article');
+  row.className = 'cart-item';
+
+  // Миниатюра со ссылкой на товар.
+  const mediaLink = document.createElement('a');
+  mediaLink.className = 'cart-item__media';
+  mediaLink.href = `product.html?id=${item.id}`;
+  mediaLink.tabIndex = -1;
+  mediaLink.setAttribute('aria-label', item.title);
+
+  const image = document.createElement('img');
+  image.className = 'cart-item__image';
+  image.src = item.image;
+  image.alt = item.alt || `${item.title} — фото товара`;
+  image.width = 96;
+  image.height = 72;
+  image.loading = 'lazy';
+  mediaLink.appendChild(image);
+
+  // Название, бренд и цена за штуку.
+  const info = document.createElement('div');
+  info.className = 'cart-item__info';
+
+  const title = document.createElement('h3');
+  title.className = 'cart-item__title';
+
+  const titleLink = document.createElement('a');
+  titleLink.href = `product.html?id=${item.id}`;
+  titleLink.textContent = item.title;
+  title.appendChild(titleLink);
+
+  const brand = document.createElement('p');
+  brand.className = 'cart-item__brand';
+  brand.textContent = item.brand;
+
+  const price = document.createElement('p');
+  price.className = 'cart-item__price';
+  price.textContent = `${formatPrice(unitPrice)} за штуку`;
+
+  info.appendChild(title);
+  info.appendChild(brand);
+  info.appendChild(price);
+
+  // Количество: «−», значение, «+».
+  const quantity = document.createElement('div');
+  quantity.className = 'cart-item__qty';
+
+  const decreaseButton = document.createElement('button');
+  decreaseButton.className = 'cart-item__qty-button';
+  decreaseButton.type = 'button';
+  decreaseButton.textContent = '−';
+  decreaseButton.dataset.action = 'decrease';
+  decreaseButton.dataset.productId = item.id;
+  decreaseButton.setAttribute('aria-label', `Уменьшить количество: ${item.title}`);
+
+  const quantityValue = document.createElement('span');
+  quantityValue.className = 'cart-item__qty-value';
+  quantityValue.textContent = cartItem.qty;
+
+  const increaseButton = document.createElement('button');
+  increaseButton.className = 'cart-item__qty-button';
+  increaseButton.type = 'button';
+  increaseButton.textContent = '+';
+  increaseButton.dataset.action = 'increase';
+  increaseButton.dataset.productId = item.id;
+  increaseButton.setAttribute('aria-label', `Увеличить количество: ${item.title}`);
+
+  quantity.appendChild(decreaseButton);
+  quantity.appendChild(quantityValue);
+  quantity.appendChild(increaseButton);
+
+  // Сумма по позиции.
+  const sum = document.createElement('p');
+  sum.className = 'cart-item__sum';
+  sum.textContent = formatPrice(unitPrice * cartItem.qty);
+
+  // Удаление позиции.
+  const removeButton = document.createElement('button');
+  removeButton.className = 'cart-item__remove';
+  removeButton.type = 'button';
+  removeButton.textContent = '×';
+  removeButton.dataset.action = 'remove';
+  removeButton.dataset.productId = item.id;
+  removeButton.setAttribute('aria-label', 'Убрать из корзины');
+
+  row.appendChild(mediaLink);
+  row.appendChild(info);
+  row.appendChild(quantity);
+  row.appendChild(sum);
+  row.appendChild(removeButton);
+
+  return row;
+}
+
+// Перерисовываем список, итог, пустое состояние и счётчик в шапке.
+function renderCartPage() {
+  const list = document.getElementById('cart-list');
+
+  if (!list) return;
+
+  const empty = document.getElementById('cart-empty');
+  const total = document.getElementById('cart-total');
+  const totalValue = document.getElementById('cart-total-value');
+  const items = getCart();
+
+  list.innerHTML = '';
+
+  items.forEach((cartItem) => {
+    const row = renderCartItem(cartItem);
+
+    if (row) list.appendChild(row);
+  });
+
+  const isEmpty = items.length === 0;
+
+  if (empty) empty.hidden = !isEmpty;
+  if (total) total.hidden = isEmpty;
+
+  if (totalValue) {
+    totalValue.textContent = formatPrice(getCartTotal());
+  }
+
+  updateCartCount();
+}
+
+// Обработчики кнопок «−», «+» и «×» в списке корзины.
+function attachCartPage() {
+  const list = document.getElementById('cart-list');
+
+  if (!list) return;
+
+  list.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const button = event.target.closest('[data-action]');
+
+    if (!button) return;
+
+    const productId = Number(button.dataset.productId);
+    const action = button.dataset.action;
+
+    if (!Number.isInteger(productId)) return;
+
+    const items = getCart();
+    const cartItem = items.find((item) => item.id === productId);
+
+    if (!cartItem) return;
+
+    if (action === 'increase') cartItem.qty += 1;
+    if (action === 'decrease') cartItem.qty -= 1;
+    if (action === 'remove') cartItem.qty = 0;
+
+    saveCart(items.filter((item) => item.qty > 0));
+    renderCartPage();
+  });
+
+  renderCartPage();
 }
 
 // ===============================
@@ -649,6 +890,12 @@ function attachForms() {
       showToast('Заявка отправлена!');
       form.reset();
 
+      // Оформление заказа из корзины: очищаем localStorage и показываем пустое состояние.
+      if (form.dataset.checkout === 'cart') {
+        saveCart([]);
+        renderCartPage();
+      }
+
       // Закрываем модальное окно, если форма находится в нём.
       const dialog = form.closest('dialog');
 
@@ -840,9 +1087,18 @@ function renderProductPage() {
 
   if (cartButton) {
     cartButton.dataset.product = item.title;
+    cartButton.dataset.productId = item.id;
     cartButton.setAttribute('aria-label', `Добавить ${item.title} в корзину`);
     cartButton.disabled = !isInStock;
     cartButton.textContent = isInStock ? 'В корзину' : 'Нет в наличии';
+  }
+
+  // Кнопка «В избранное».
+  const favoriteButton = document.getElementById('product-fav');
+
+  if (favoriteButton) {
+    favoriteButton.dataset.productId = item.id;
+    setProductFavoriteState(favoriteButton, isFavorite(item.id));
   }
 
   // Таблица характеристик.
@@ -877,6 +1133,444 @@ function renderProductPage() {
   const caption = document.getElementById('product-specs-caption');
 
   if (caption) caption.textContent = `Характеристики: ${item.title}`;
+
+  // Отзывы текущего товара.
+  renderReviews(item);
+}
+
+// Отзывы товара: три карточки из массива reviews в js/data.js.
+function renderReviews(item) {
+  const grid = document.getElementById('reviews-grid');
+
+  if (!grid) return;
+
+  grid.innerHTML = '';
+
+  const reviews = item.reviews || [];
+
+  reviews.forEach((review) => {
+    const card = document.createElement('article');
+    card.className = 'review-card';
+
+    const author = document.createElement('p');
+    author.className = 'review-card__author';
+    author.textContent = review.author;
+
+    // Звёзды декоративные: рядом идёт текстовая оценка для скринридера.
+    const stars = document.createElement('span');
+    stars.className = 'review-card__stars';
+    stars.textContent = getStarsText(review.rating);
+    stars.setAttribute('aria-hidden', 'true');
+
+    const score = createScreenReaderText(`Оценка: ${review.rating} из 5`);
+
+    const date = document.createElement('p');
+    date.className = 'review-card__date';
+    date.textContent = review.date;
+
+    const text = document.createElement('p');
+    text.className = 'review-card__text';
+    text.textContent = review.text;
+
+    card.appendChild(author);
+    card.appendChild(stars);
+    card.appendChild(score);
+    card.appendChild(date);
+    card.appendChild(text);
+
+    grid.appendChild(card);
+  });
+}
+
+// ===============================
+// Избранное
+// ===============================
+const FAVORITES_STORAGE_KEY = 'byteshop-favorites';
+
+// Читаем список id избранных товаров.
+function getFavorites() {
+  try {
+    const parsedIds = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY));
+
+    if (!Array.isArray(parsedIds)) return [];
+
+    return parsedIds
+      .map((id) => Number(id))
+      .filter((id) => Number.isInteger(id));
+  } catch (error) {
+    return [];
+  }
+}
+
+// Сохраняем список избранных id.
+function saveFavorites(ids) {
+  localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(ids));
+}
+
+// Есть ли товар в избранном.
+function isFavorite(id) {
+  return getFavorites().includes(Number(id));
+}
+
+// Добавляем товар в избранное или убираем его оттуда.
+function toggleFavorite(id) {
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId)) return;
+
+  const ids = getFavorites();
+  const index = ids.indexOf(productId);
+
+  if (index === -1) {
+    ids.push(productId);
+  } else {
+    ids.splice(index, 1);
+  }
+
+  saveFavorites(ids);
+}
+
+// Счётчик избранного в шапке.
+function updateFavCount() {
+  const count = getFavorites().length;
+
+  document.querySelectorAll('[data-fav-count]').forEach((el) => {
+    el.textContent = count;
+  });
+}
+
+// Состояние сердечка на карточке товара.
+// Иконка сердца: контур для обычного состояния, заливка для избранного.
+function createHeartIcon(filled) {
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+
+  const svg = document.createElementNS(svgNamespace, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '22');
+  svg.setAttribute('height', '22');
+  svg.setAttribute('fill', filled ? 'currentColor' : 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+
+  const path = document.createElementNS(svgNamespace, 'path');
+  path.setAttribute('d', 'M19.5 12.57 12 20l-7.5-7.43a5 5 0 1 1 7.5-6.57 5 5 0 1 1 7.5 6.57Z');
+
+  svg.appendChild(path);
+
+  return svg;
+}
+
+function setFavoriteButtonState(button, active) {
+  button.classList.toggle('product-card__fav--active', active);
+  button.textContent = '';
+  button.appendChild(createHeartIcon(active));
+  button.setAttribute('aria-pressed', String(active));
+  button.setAttribute('aria-label', active ? 'Убрать из избранного' : 'Добавить в избранное');
+}
+
+// Состояние кнопки на странице товара.
+function setProductFavoriteState(button, active) {
+  button.textContent = active ? 'В избранном ✓' : 'В избранное';
+}
+
+// Обновляем сердечки без полной перерисовки страницы.
+function syncFavoriteUI(productId) {
+  const active = isFavorite(productId);
+
+  document.querySelectorAll('.product-card__fav').forEach((button) => {
+    if (Number(button.dataset.productId) === productId) {
+      setFavoriteButtonState(button, active);
+    }
+  });
+
+  const pageButton = document.getElementById('product-fav');
+
+  if (pageButton && Number(pageButton.dataset.productId) === productId) {
+    setProductFavoriteState(pageButton, active);
+  }
+
+  updateFavCount();
+
+  // На странице избранного убираем карточку, которую исключили из списка.
+  const grid = document.getElementById('favorites-grid');
+
+  if (grid && !active) {
+    const card = grid
+      .querySelector(`.product-card__fav[data-product-id="${productId}"]`)
+      ?.closest('.product-card');
+
+    if (card) card.remove();
+
+    const empty = document.getElementById('favorites-empty');
+    if (empty) empty.hidden = grid.children.length > 0;
+  }
+}
+
+// Страница favorites.html: карточки по id из localStorage.
+function renderFavoritesPage() {
+  const grid = document.getElementById('favorites-grid');
+
+  if (!grid) return;
+
+  const empty = document.getElementById('favorites-empty');
+
+  grid.textContent = '';
+
+  getFavorites().forEach((id) => {
+    const item = products.find((productItem) => productItem.id === id);
+
+    if (item) grid.appendChild(renderProductCard(item));
+  });
+
+  if (empty) empty.hidden = grid.children.length > 0;
+
+  updateFavCount();
+}
+
+// Клик по сердечку на карточке и по кнопке на странице товара.
+function attachFavorites() {
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const button = event.target.closest('.product-card__fav, #product-fav');
+
+    if (!button) return;
+
+    const productId = Number(button.dataset.productId);
+
+    if (!Number.isInteger(productId)) return;
+
+    toggleFavorite(productId);
+    syncFavoriteUI(productId);
+  });
+}
+
+// ===============================
+// Чат с менеджером
+// ===============================
+const CHAT_STORAGE_KEY = 'byteshop-chat';
+
+const chatGreeting =
+  'Здравствуйте! Я менеджер ByteShop. Готов помочь с выбором товара или сборкой ПК — расскажите, что вы ищете.';
+
+const chatReply =
+  'Ваше сообщение принято и поставлено в очередь. Менеджер ответит в ближайшее время.';
+
+// Читаем историю чата: массив объектов { from, text }.
+function getChatHistory() {
+  try {
+    const parsedHistory = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY));
+
+    if (!Array.isArray(parsedHistory)) return [];
+
+    return parsedHistory
+      .filter((message) => {
+        const isKnownAuthor = message && (message.from === 'user' || message.from === 'manager');
+
+        return isKnownAuthor && typeof message.text === 'string';
+      })
+      .map((message) => ({ from: message.from, text: message.text }));
+  } catch (error) {
+    return [];
+  }
+}
+
+// Сохраняем историю чата.
+function saveChatHistory(messages) {
+  localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
+}
+
+// Одно сообщение: справа от пользователя, слева от менеджера.
+function createChatMessage(message) {
+  const item = document.createElement('p');
+  const author = message.from === 'user' ? 'user' : 'manager';
+
+  item.className = `chat-message chat-message--${author}`;
+  item.textContent = message.text;
+
+  return item;
+}
+
+// Перерисовываем все сообщения и прокручиваем к последнему.
+function renderChatMessages(messages) {
+  const box = document.getElementById('chat-messages');
+
+  if (!box) return;
+
+  box.textContent = '';
+
+  messages.forEach((message) => {
+    box.appendChild(createChatMessage(message));
+  });
+
+  box.scrollTop = box.scrollHeight;
+}
+
+// Добавляем сообщение в историю и на экран.
+function addChatMessage(from, text) {
+  const messages = getChatHistory();
+
+  messages.push({ from, text });
+  saveChatHistory(messages);
+  renderChatMessages(messages);
+}
+
+// Строим панель чата и добавляем её в body.
+function buildChatPanel() {
+  if (document.getElementById('chat-panel')) return;
+
+  const panel = document.createElement('div');
+  panel.className = 'chat-panel';
+  panel.id = 'chat-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Чат с менеджером');
+  panel.hidden = true;
+
+  // Шапка: название, индикатор «онлайн», кнопка закрытия.
+  const header = document.createElement('div');
+  header.className = 'chat-panel__header';
+
+  const info = document.createElement('div');
+  info.className = 'chat-panel__info';
+
+  const title = document.createElement('p');
+  title.className = 'chat-panel__title';
+  title.textContent = 'Чат с менеджером';
+
+  const status = document.createElement('p');
+  status.className = 'chat-panel__status';
+  status.textContent = 'онлайн';
+
+  info.appendChild(title);
+  info.appendChild(status);
+
+  const closeButton = document.createElement('button');
+  closeButton.className = 'chat-panel__close';
+  closeButton.type = 'button';
+  closeButton.setAttribute('aria-label', 'Закрыть чат');
+  closeButton.textContent = '×';
+
+  header.appendChild(info);
+  header.appendChild(closeButton);
+
+  // Лента сообщений.
+  const messages = document.createElement('div');
+  messages.className = 'chat-messages';
+  messages.id = 'chat-messages';
+  messages.setAttribute('aria-live', 'polite');
+
+  // Форма ввода.
+  const form = document.createElement('form');
+  form.className = 'chat-form';
+
+  const label = document.createElement('label');
+  label.className = 'visually-hidden';
+  label.htmlFor = 'chat-message';
+  label.textContent = 'Ваше сообщение';
+
+  const input = document.createElement('input');
+  input.className = 'chat-form__input';
+  input.id = 'chat-message';
+  input.name = 'message';
+  input.type = 'text';
+  input.autocomplete = 'off';
+
+  const submitButton = document.createElement('button');
+  submitButton.className = 'chat-form__submit';
+  submitButton.type = 'submit';
+  submitButton.textContent = 'Отправить';
+
+  form.appendChild(label);
+  form.appendChild(input);
+  form.appendChild(submitButton);
+
+  panel.appendChild(header);
+  panel.appendChild(messages);
+  panel.appendChild(form);
+
+  document.body.appendChild(panel);
+}
+
+// Открываем панель: приветствие при пустой истории, фокус в поле.
+function openChatPanel() {
+  const panel = document.getElementById('chat-panel');
+
+  if (!panel) return;
+
+  let messages = getChatHistory();
+
+  if (messages.length === 0) {
+    messages = [{ from: 'manager', text: chatGreeting }];
+    saveChatHistory(messages);
+  }
+
+  renderChatMessages(messages);
+  panel.hidden = false;
+
+  const input = panel.querySelector('.chat-form__input');
+
+  if (input) input.focus();
+}
+
+// Закрываем панель и возвращаем фокус на кнопку чата.
+function closeChatPanel() {
+  const panel = document.getElementById('chat-panel');
+
+  if (!panel) return;
+
+  panel.hidden = true;
+
+  const trigger = document.querySelector('.chat-button');
+
+  if (trigger) trigger.focus();
+}
+
+// Обработчики открытия, закрытия и отправки сообщений.
+function attachChat() {
+  const trigger = document.querySelector('.chat-button');
+
+  if (!trigger) return;
+
+  buildChatPanel();
+
+  const panel = document.getElementById('chat-panel');
+  const closeButton = panel.querySelector('.chat-panel__close');
+  const form = panel.querySelector('.chat-form');
+  const input = panel.querySelector('.chat-form__input');
+
+  trigger.addEventListener('click', () => {
+    if (panel.hidden) {
+      openChatPanel();
+    } else {
+      closeChatPanel();
+    }
+  });
+
+  closeButton.addEventListener('click', closeChatPanel);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) closeChatPanel();
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const text = input.value.trim();
+
+    if (text === '') return;
+
+    input.value = '';
+    addChatMessage('user', text);
+
+    // Универсальный ответ менеджера через 800 мс.
+    setTimeout(() => {
+      addChatMessage('manager', chatReply);
+    }, 800);
+  });
 }
 
 // ===============================
@@ -996,5 +1690,10 @@ document.addEventListener('DOMContentLoaded', () => {
   attachCartButtons();
   attachModal();
   attachForms();
+  attachCartPage();
+  attachFavorites();
+  renderFavoritesPage();
+  attachChat();
   updateCartCount();
+  updateFavCount();
 });

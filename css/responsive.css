@@ -219,6 +219,40 @@ Mobile First подход
     width: 100%;
   }
 
+  /* Корзина: строка позиции переносится на две */
+  .cart-item {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "media info remove"
+      "qty sum sum";
+    row-gap: var(--space-md);
+  }
+
+  .cart-item__media {
+    grid-area: media;
+  }
+
+  .cart-item__info {
+    grid-area: info;
+  }
+
+  .cart-item__qty {
+    grid-area: qty;
+  }
+
+  .cart-item__sum {
+    grid-area: sum;
+    min-width: 0;
+  }
+
+  .cart-item__remove {
+    grid-area: remove;
+  }
+
+  .cart-empty .button {
+    width: 100%;
+  }
+
   /* Таблица */
   .table-wrapper {
     margin: 0 -16px;
@@ -301,6 +335,15 @@ Mobile First подход
 
   .chat-button__icon {
     font-size: 20px;
+  }
+
+  /* Панель чата на мобильном */
+  .chat-panel {
+    right: 16px;
+    bottom: 126px;
+    width: calc(100vw - 32px);
+    height: 60vh;
+    max-height: none;
   }
 
   /* Toast */

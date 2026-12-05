@@ -290,6 +290,7 @@ address {
   border-radius: 14px;
   background: var(--color-surface);
   color: var(--color-text);
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -297,7 +298,8 @@ address {
   border-color: var(--color-accent);
 }
 
-.site-header__cart-count {
+.site-header__cart-count,
+.site-header__fav-count {
   position: absolute;
   top: -6px;
   right: -6px;
@@ -1092,8 +1094,15 @@ address {
 }
 
 .review-card__stars {
+  display: block;
   margin: 0 0 var(--space-sm);
   color: var(--color-warning);
+}
+
+.review-card__date {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-muted);
+  font-size: 13px;
 }
 
 .review-card__text {
@@ -1684,6 +1693,234 @@ address {
 }
 
 /* ===============================
+Корзина
+=============================== */
+.cart-list {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.cart-item__media {
+  display: block;
+}
+
+.cart-item__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+
+.cart-item__info {
+  min-width: 0;
+}
+
+.cart-item__title {
+  margin: 0 0 var(--space-xs);
+  font-size: 17px;
+}
+
+.cart-item__title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.cart-item__title a:hover {
+  color: var(--color-accent);
+}
+
+.cart-item__brand {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.cart-item__price {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.cart-item__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.cart-item__qty-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart-item__qty-button:hover {
+  border-color: var(--color-primary-soft);
+}
+
+.cart-item__qty-value {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cart-item__sum {
+  margin: 0;
+  min-width: 110px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.cart-item__remove {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart-item__remove:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.cart-empty {
+  padding: var(--space-xl);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.cart-empty__text {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.cart-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+}
+
+/* display у .cart-total перебивает скрытие атрибутом hidden */
+.cart-total[hidden] {
+  display: none;
+}
+
+.cart-total__label {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.cart-total__value {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+/* ===============================
+Избранное
+=============================== */
+.icon-button__icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.icon-button__icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.site-header__fav .icon-button__icon {
+  color: var(--color-danger);
+  font-size: 22px;
+}
+
+.product-card__fav {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: rgba(7, 11, 18, 0.8);
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card__fav svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.product-card__fav:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.product-card__fav--active {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.favorites-empty {
+  padding: var(--space-xl);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.favorites-empty__text {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+/* ===============================
 Служебные элементы
 =============================== */
 /* Кнопка «Наверх»: обычная кнопка с подписью */
@@ -1708,10 +1945,14 @@ address {
   justify-content: center;
   width: 48px;
   height: 48px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   background: var(--color-primary);
   color: var(--color-on-primary);
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
@@ -1727,6 +1968,145 @@ address {
 .chat-button__icon {
   font-size: 22px;
   line-height: 1;
+}
+
+/* Панель чата: фиксирована над кнопкой чата */
+.chat-panel {
+  position: fixed;
+  right: var(--space-lg);
+  /* 24px снизу + 66px отступ кнопки + 48px кнопка + 12px зазор */
+  bottom: calc(var(--space-lg) + 126px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  height: 420px;
+  max-height: calc(100vh - 200px);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* display у панели перебивает скрытие атрибутом hidden */
+.chat-panel[hidden] {
+  display: none;
+}
+
+.chat-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+}
+
+.chat-panel__info {
+  min-width: 0;
+}
+
+.chat-panel__title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.chat-panel__status {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-success);
+  font-size: 13px;
+}
+
+.chat-panel__close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chat-panel__close:hover {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-md);
+  overflow-y: auto;
+}
+
+.chat-message {
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat-message--manager {
+  align-self: flex-start;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.chat-message--user {
+  align-self: flex-end;
+  background: var(--gradient-primary);
+  color: var(--color-on-primary);
+}
+
+.chat-form {
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+}
+
+.chat-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.chat-form__input:hover {
+  border-color: var(--color-primary-soft);
+}
+
+.chat-form__submit {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-form__submit:hover {
+  background: var(--color-primary-soft);
 }
 
 .toast {
