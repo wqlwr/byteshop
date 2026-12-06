@@ -281,6 +281,11 @@ address {
   gap: var(--space-sm);
 }
 
+/* Иконка кабинета показывается только на мобильных, где текст скрыт */
+.site-header__account-icon {
+  display: none;
+}
+
 .icon-button {
   position: relative;
   display: inline-flex;

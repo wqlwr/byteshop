@@ -51,12 +51,36 @@ Mobile First подход
 
   .site-header__actions {
     gap: 8px;
+    /* Если кнопки переносятся на новую строку — держим их справа */
+    margin-left: auto;
   }
 
   .site-header__actions .button {
     padding: 6px 10px;
     font-size: 13px;
     white-space: nowrap;
+  }
+
+  /* Четыре элемента шапки в одну строку: логотип + три иконки */
+  .site-header__actions .icon-button,
+  .site-header__account {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .site-header__account-text {
+    display: none;
+  }
+
+  .site-header__account-icon {
+    display: inline-flex;
+  }
+
+  .site-header__account-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
   }
 
   .site-header__cart {
