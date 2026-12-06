@@ -2,33 +2,29 @@
 Переменные проекта
 =============================== */
 :root {
-  /* Основные цвета проекта */
-  --color-bg: #070b12;
-  --color-bg-soft: #0b111c;
-  --color-surface: #0f1623;
-  --color-surface-2: #162236;
-  --color-border: rgba(148, 163, 184, 0.14);
-  --color-border-strong: rgba(148, 163, 184, 0.28);
-  --color-text: #f8fafc;
-  --color-muted: #94a3b8;
-  --color-link: #93c5fd;
-  --color-primary: #6366f1;
-  --color-primary-soft: #818cf8;
-  --color-primary-dark: #4f46e5;
-  --color-on-primary: #ffffff;
-  --color-accent: #22d3ee;
-  --color-success: #34d399;
-  --color-warning: #fbbf24;
-  --color-danger: #f87171;
-  --color-on-danger: #3b0a0a;
+  /* Чёрная тема с голубым акцентом */
+  --color-bg: #050506;
+  --color-bg-soft: #0a0b0d;
+  --color-surface: #0c0d10;
+  --color-surface-2: #121318;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.2);
+  --color-text: #f4f5f7;
+  --color-muted: #8b9099;
+  --color-link: #8adcf2;
+  --color-primary: #23b6d4;
+  --color-primary-soft: #4ccbe4;
+  --color-primary-dark: #15879f;
+  --color-on-primary: #041013;
+  --color-accent: #38cfec;
+  --color-success: #38d39f;
+  --color-warning: #e6c169;
+  --color-danger: #ef6b6b;
+  --color-on-danger: #1b0707;
 
-  /* Градиенты */
-  --gradient-primary: linear-gradient(135deg, #4f46e5, #7c3aed);
-  --gradient-accent: linear-gradient(135deg, #22d3ee, #6366f1);
-
-  /* Тени */
-  --shadow-sm: 0 10px 24px rgba(2, 6, 23, 0.35);
-  --shadow-lg: 0 24px 60px rgba(2, 6, 23, 0.55);
+  /* Свечения убраны: тени только для всплывающих слоёв */
+  --shadow-sm: 0 10px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
 
   /* Отступы */
   --space-xs: 4px;
@@ -38,11 +34,11 @@
   --space-xl: 32px;
   --space-2xl: 48px;
 
-  /* Скругления */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  /* Скруглений нет */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 
   /* Размеры */
   --container-width: 1200px;
@@ -65,14 +61,17 @@ body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
   color: var(--color-text);
-  background:
-    radial-gradient(900px 400px at 85% -5%, rgba(99, 102, 241, 0.16), transparent),
-    radial-gradient(700px 300px at 10% 20%, rgba(34, 211, 238, 0.08), transparent),
-    var(--color-bg);
+  background: var(--color-bg);
 }
 
 main {
   padding: var(--space-lg);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
 }
 
 img,
@@ -125,7 +124,7 @@ address {
   z-index: 1000;
   padding: 8px 12px;
   color: var(--color-on-primary);
-  background: var(--gradient-primary);
+  background: var(--color-accent);
   border-radius: var(--radius-sm);
   text-decoration: none;
 }
@@ -143,40 +142,41 @@ address {
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  padding: 12px 18px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
   font: inherit;
   font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.button:hover {
-  transform: translateY(-1px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .button--primary {
   color: var(--color-on-primary);
-  background: var(--gradient-primary);
-  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.35);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .button--primary:hover {
   color: var(--color-on-primary);
-  box-shadow: 0 16px 35px rgba(79, 70, 229, 0.45);
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-soft);
 }
 
 .button--secondary {
   color: var(--color-text);
-  background: rgba(148, 163, 184, 0.08);
+  background: transparent;
   border-color: var(--color-border-strong);
 }
 
 .button--secondary:hover {
   color: var(--color-text);
-  background: rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-accent);
 }
 
 .button--ghost {
@@ -187,7 +187,8 @@ address {
 
 .button--ghost:hover {
   color: var(--color-text);
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-border-strong);
 }
 
 .button:disabled {
@@ -206,7 +207,7 @@ address {
   right: 0;
   z-index: 50;
   padding: var(--space-md) var(--space-lg);
-  background: rgba(7, 11, 18, 0.82);
+  background: rgba(5, 5, 6, 0.9);
   border-bottom: 1px solid var(--color-border);
   backdrop-filter: blur(14px);
 }
@@ -238,9 +239,9 @@ address {
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
-  background: var(--gradient-accent);
-  color: #04101b;
+  border-radius: 0;
+  background: var(--color-accent);
+  color: var(--color-on-primary);
   font-weight: 900;
 }
 
@@ -260,17 +261,18 @@ address {
   padding: 8px 12px;
   color: var(--color-muted);
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .site-nav__link:hover {
   color: var(--color-text);
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .site-nav__link--active {
-  color: var(--color-text);
-  background: rgba(99, 102, 241, 0.22);
+  color: var(--color-accent);
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--color-accent);
 }
 
 .site-header__actions {
@@ -287,7 +289,7 @@ address {
   width: 44px;
   height: 44px;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
@@ -309,9 +311,9 @@ address {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--color-accent);
-  color: #04101b;
+  color: var(--color-on-primary);
   font-size: 12px;
   font-weight: 800;
 }
@@ -417,9 +419,9 @@ address {
   align-items: center;
   margin: 0 0 var(--space-md);
   padding: 8px 12px;
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  border-radius: 999px;
-  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0;
+  background: transparent;
   color: var(--color-accent);
   font-size: 14px;
   font-weight: 600;
@@ -449,69 +451,14 @@ address {
   justify-content: center;
 }
 
-/* Иллюстрация видеокарты в герое */
-.gpu-figure {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.gpu-figure__svg {
+/* Фото ПК в герое */
+.hero__image {
   display: block;
   width: 100%;
   max-width: 560px;
   height: auto;
-  filter: drop-shadow(0 26px 44px rgba(3, 7, 18, 0.45));
-}
-
-/* Вращение кулеров: начало координат — левый верхний угол viewBox,
-   поэтому в keyframes есть перенос к центру каждого вентилятора. */
-.gpu-fan__blades {
-  transform-box: view-box;
-  transform-origin: 0 0;
-  will-change: transform;
-}
-
-.gpu-fan__blades--left {
-  animation: gpu-spin-left 1.7s linear infinite;
-}
-
-.gpu-fan__blades--right {
-  animation: gpu-spin-right 1.7s linear infinite;
-}
-
-.gpu-figure:hover .gpu-fan__blades {
-  animation-duration: 0.55s;
-}
-
-.gpu-glow {
-  animation: gpu-pulse 4s ease-in-out infinite;
-}
-
-.gpu-ambient {
-  animation: gpu-ambient 8s ease-in-out infinite;
-}
-
-@keyframes gpu-spin-left {
-  from { transform: translate(182px, 164px) rotate(0deg); }
-  to   { transform: translate(182px, 164px) rotate(360deg); }
-}
-
-@keyframes gpu-spin-right {
-  from { transform: translate(338px, 164px) rotate(0deg); }
-  to   { transform: translate(338px, 164px) rotate(360deg); }
-}
-
-@keyframes gpu-pulse {
-  0%, 100% { opacity: 0.55; }
-  50%      { opacity: 1; }
-}
-
-@keyframes gpu-ambient {
-  0%, 100% { opacity: 0.75; }
-  50%      { opacity: 1; }
+  border: 1px solid var(--color-border);
+  background: #000000;
 }
 
 .showcase-card {
@@ -519,11 +466,8 @@ address {
   width: min(100%, 420px);
   padding: var(--space-lg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background:
-    linear-gradient(180deg, rgba(99, 102, 241, 0.12), rgba(15, 22, 35, 0.95)),
-    var(--color-surface);
-  box-shadow: var(--shadow-lg);
+  border-radius: 0;
+  background: var(--color-surface);
 }
 
 .showcase-card__badge {
@@ -531,9 +475,9 @@ address {
   top: 18px;
   right: 18px;
   padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--gradient-accent);
-  color: #04101b;
+  border-radius: 0;
+  background: var(--color-accent);
+  color: var(--color-on-primary);
   font-size: 12px;
   font-weight: 800;
 }
@@ -571,18 +515,16 @@ address {
 .stats__item {
   padding: var(--space-lg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: rgba(15, 22, 35, 0.75);
+  border-left: 2px solid var(--color-accent);
+  border-radius: 0;
+  background: var(--color-surface);
 }
 
 .stats__value {
   margin: 0;
   font-size: 32px;
-  font-weight: 900;
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-weight: 800;
+  color: var(--color-accent);
 }
 
 .stats__label {
@@ -612,9 +554,7 @@ address {
 }
 
 .category-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-primary-soft);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--color-accent);
 }
 
 .category-card__code {
@@ -643,16 +583,14 @@ address {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: var(--color-surface);
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(99, 102, 241, 0.6);
-  box-shadow: var(--shadow-lg);
+  border-color: var(--color-accent);
 }
 
 .product-card__media {
@@ -709,8 +647,8 @@ address {
 
 .product-card__specs li {
   padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.1);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .product-card__footer {
@@ -740,17 +678,17 @@ address {
   width: 44px;
   height: 44px;
   border: none;
-  border-radius: 14px;
-  background: var(--gradient-primary);
+  border-radius: 0;
+  background: var(--color-accent);
   color: var(--color-on-primary);
   font-size: 24px;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.3);
+  transition: background-color 0.2s ease;
 }
 
 .product-card__cart:hover {
-  transform: translateY(-2px);
+  background: var(--color-primary-soft);
 }
 
 .product-card__badge {
@@ -759,9 +697,9 @@ address {
   right: var(--space-md);
   z-index: 2;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   color: var(--color-on-primary);
-  background: var(--color-primary);
+  background: var(--color-accent);
   font-size: 12px;
   font-weight: 800;
 }
@@ -777,8 +715,8 @@ address {
 }
 
 .product-card__badge--hit {
-  background: var(--gradient-accent);
-  color: #04101b;
+  background: var(--color-accent);
+  color: var(--color-on-primary);
 }
 
 /* ===============================
@@ -787,13 +725,9 @@ address {
 .build-banner {
   margin: 0 auto var(--space-2xl);
   padding: var(--space-xl);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(circle at top right, rgba(34, 211, 238, 0.16), transparent),
-    linear-gradient(135deg, rgba(79, 70, 229, 0.24), rgba(15, 22, 35, 0.96)),
-    var(--color-surface);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  background: var(--color-surface);
 }
 
 .build-banner__title {
@@ -830,10 +764,16 @@ address {
   width: 48px;
   height: 48px;
   margin-bottom: var(--space-md);
-  border-radius: 16px;
-  background: rgba(99, 102, 241, 0.16);
+  border-radius: 0;
+  background: rgba(56, 207, 236, 0.12);
   color: var(--color-accent);
   font-size: 24px;
+}
+
+.feature-card__icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
 }
 
 .feature-card__title {
@@ -858,8 +798,8 @@ address {
 .catalog__tab {
   padding: 10px 14px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
+  border-radius: 0;
+  background: transparent;
   color: var(--color-muted);
   font: inherit;
   font-weight: 600;
@@ -873,8 +813,8 @@ address {
 
 .catalog__tab--active {
   color: var(--color-on-primary);
-  background: var(--gradient-primary);
-  border-color: transparent;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .catalog-toolbar {
@@ -885,7 +825,7 @@ address {
   padding: var(--space-md);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: rgba(15, 22, 35, 0.7);
+  background: var(--color-surface);
 }
 
 .catalog-toolbar__input,
@@ -923,9 +863,9 @@ address {
   right: var(--space-md);
   z-index: 2;
   padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--gradient-accent);
-  color: #04101b;
+  border-radius: 0;
+  background: var(--color-accent);
+  color: var(--color-on-primary);
   font-size: 12px;
   font-weight: 800;
 }
@@ -981,7 +921,7 @@ address {
 
 .product-page__discount {
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(248, 113, 113, 0.16);
   color: var(--color-danger);
   font-size: 14px;
@@ -1029,7 +969,7 @@ address {
 .product-page__benefits li {
   padding: 8px 10px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 0;
   color: var(--color-muted);
 }
 
@@ -1046,7 +986,7 @@ address {
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: rgba(15, 22, 35, 0.6);
+  background: var(--color-surface);
 }
 
 .product-table {
@@ -1069,7 +1009,7 @@ address {
 }
 
 .product-table thead th {
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 /* ===============================
@@ -1319,8 +1259,7 @@ address {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+  background: var(--color-accent);
 }
 
 .timeline__year {
@@ -1355,8 +1294,8 @@ address {
   width: 56px;
   height: 56px;
   margin-bottom: var(--space-md);
-  border-radius: 50%;
-  background: var(--gradient-primary);
+  border-radius: 0;
+  background: var(--color-accent);
   color: var(--color-on-primary);
   font-size: 18px;
   font-weight: 700;
@@ -1524,11 +1463,18 @@ address {
 }
 
 .site-footer__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   width: 20px;
-  font-size: 15px;
-  line-height: 1.6;
-  text-align: center;
+  height: 1.6em;
+}
+
+.site-footer__icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 .site-footer__bottom {
@@ -1574,8 +1520,8 @@ address {
   flex-shrink: 0;
   width: 56px;
   height: 56px;
-  border-radius: 50%;
-  background: var(--gradient-primary);
+  border-radius: 0;
+  background: var(--color-accent);
   color: var(--color-on-primary);
   font-size: 22px;
   font-weight: 700;
@@ -1670,7 +1616,7 @@ address {
 
 .account-status {
   padding: 2px 12px;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -1882,7 +1828,7 @@ address {
   height: 40px;
   padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border-radius: 0;
   background: rgba(7, 11, 18, 0.8);
   color: var(--color-text);
   font: inherit;
@@ -1947,8 +1893,8 @@ address {
   height: 48px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--color-primary);
+  border-radius: 0;
+  background: var(--color-accent);
   color: var(--color-on-primary);
   font: inherit;
   text-decoration: none;
@@ -1966,8 +1912,15 @@ address {
 }
 
 .chat-button__icon {
-  font-size: 22px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-button__icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 
 /* Панель чата: фиксирована над кнопкой чата */
@@ -2066,7 +2019,7 @@ address {
 
 .chat-message--user {
   align-self: flex-end;
-  background: var(--gradient-primary);
+  background: var(--color-accent);
   color: var(--color-on-primary);
 }
 
@@ -2098,7 +2051,7 @@ address {
   padding: 10px 14px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  background: var(--gradient-primary);
+  background: var(--color-accent);
   color: var(--color-on-primary);
   font: inherit;
   font-weight: 600;
@@ -2151,7 +2104,7 @@ address {
   width: 40px;
   height: 40px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--color-surface-2);
   color: var(--color-text);
   font-size: 24px;

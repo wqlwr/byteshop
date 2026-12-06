@@ -18,7 +18,7 @@ Mobile First подход
   .site-header__logo-icon {
     width: 30px;
     height: 30px;
-    border-radius: 9px;
+    border-radius: 0;
   }
 
   .site-header__inner {
@@ -524,10 +524,5 @@ Mobile First подход
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .gpu-figure__svg,
-  .gpu-figure__svg * {
-    animation: none !important;
   }
 }
