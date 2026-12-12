@@ -6,7 +6,8 @@ import { useFavorites } from '../context/FavoritesContext.jsx';
 const navItems = [
   { to: '/', label: 'Главная', end: true },
   { to: '/catalog', label: 'Каталог' },
-  { to: '/order', label: 'Заявка' },
+  { to: '/about', label: 'О нас' },
+  { to: '/contacts', label: 'Контакты' },
 ];
 
 export default function Header() {

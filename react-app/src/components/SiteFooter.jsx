@@ -47,6 +47,7 @@ export default function SiteFooter() {
             <li><Link to="/">Главная</Link></li>
             <li><Link to="/catalog">Каталог</Link></li>
             <li><Link to="/order">Заявка</Link></li>
+            <li><Link to="/about">О нас</Link></li>
           </ul>
         </nav>
 
