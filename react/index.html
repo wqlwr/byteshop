@@ -1,13 +1,333 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ByteShop</title>
-    <script type="module" crossorigin src="/byteshop/react/assets/index-C6k_crcw.js"></script>
-    <link rel="stylesheet" crossorigin href="/byteshop/react/assets/index-JJkfy2lO.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ByteShop — ПК комплектующие и готовые сборки</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__logo-icon" aria-hidden="true">B</span>
+        ByteShop
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="about.html">О нас</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="icon-button site-header__cart" href="cart.html" aria-label="Корзина, товаров: 0">
+          <span class="icon-button__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+              <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"></path>
+              <circle cx="9" cy="20" r="1.3"></circle>
+              <circle cx="17" cy="20" r="1.3"></circle>
+            </svg>
+          </span>
+          <span class="site-header__cart-count" data-cart-count aria-hidden="true">0</span>
+        </a>
+        <a class="icon-button site-header__fav" href="favorites.html" aria-label="Избранное">
+          <span class="icon-button__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" focusable="false" aria-hidden="true">
+              <path d="M19.5 12.57 12 20l-7.5-7.43a5 5 0 1 1 7.5-6.57 5 5 0 1 1 7.5 6.57Z"></path>
+            </svg>
+          </span>
+          <span class="site-header__fav-count" data-fav-count aria-hidden="true">0</span>
+        </a>
+        <a class="button button--ghost site-header__account" href="account.html" aria-label="Личный кабинет">
+          <span class="site-header__account-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+              <path d="M12 12.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path>
+              <path d="M5 20c.7-3.4 3.6-5.5 7-5.5s6.3 2.1 7 5.5"></path>
+            </svg>
+          </span>
+          <span class="site-header__account-text">Личный кабинет</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <!-- Герой -->
+    <section class="hero">
+      <div class="hero__content">
+        <p class="hero__badge">Видеокарты RTX 50-серии уже в наличии!</p>
+        <h1 class="hero__title">Собери ПК по выгодной цене</h1>
+        <p class="hero__text">
+          Комплектующие, готовые сборки и периферия для гейминга, работы и творчества.
+          Только проверенные бренды, честные характеристики и быстрая доставка.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+          <a class="button button--secondary" href="order.html">Готовые сборки</a>
+        </div>
+      </div>
+
+      <div class="hero__showcase">
+        <img
+          class="hero__image"
+          src="img/pc-hero.jpg"
+          alt="Игровой ПК в чёрном корпусе с голубой подсветкой"
+          width="714"
+          height="712"
+        >
+      </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="stats" aria-label="Показатели магазина">
+      <div class="stats__item">
+        <p class="stats__value" data-count-to="1000" data-count-suffix="+">1 000+</p>
+        <p class="stats__label">товаров в наличии</p>
+      </div>
+      <div class="stats__item">
+        <p class="stats__value" data-count-to="12" data-count-suffix=" ч">12 ч</p>
+        <p class="stats__label">отправка заказа</p>
+      </div>
+      <div class="stats__item">
+        <p class="stats__value" data-count-to="3" data-count-suffix=" года">3 года</p>
+        <p class="stats__label">гарантия на сборки</p>
+      </div>
+    </section>
+
+    <!-- Категории -->
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title" id="categories-title">Категории</h2>
+          <p class="section__subtitle">Всё для сборки и апгрейда — в одном месте.</p>
+        </div>
+        <a class="section__link" href="catalog.html">Смотреть все →</a>
+      </div>
+
+      <div class="categories-grid">
+        <a class="category-card" href="catalog.html#catalog-cpu">
+          <span class="category-card__code" aria-hidden="true">CPU</span>
+          <span class="category-card__title">Процессоры</span>
+        </a>
+
+        <a class="category-card" href="catalog.html#catalog-gpu">
+          <span class="category-card__code" aria-hidden="true">GPU</span>
+          <span class="category-card__title">Видеокарты</span>
+        </a>
+
+        <a class="category-card" href="catalog.html#catalog-mb">
+          <span class="category-card__code" aria-hidden="true">MB</span>
+          <span class="category-card__title">Материнские платы</span>
+        </a>
+
+        <a class="category-card" href="catalog.html#catalog-ram">
+          <span class="category-card__code" aria-hidden="true">RAM</span>
+          <span class="category-card__title">Оперативная память</span>
+        </a>
+
+        <a class="category-card" href="catalog.html#catalog-ssd">
+          <span class="category-card__code" aria-hidden="true">SSD</span>
+          <span class="category-card__title">Накопители</span>
+        </a>
+
+        <a class="category-card" href="catalog.html#catalog-psu">
+          <span class="category-card__code" aria-hidden="true">PSU</span>
+          <span class="category-card__title">Блоки питания</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Хиты продаж -->
+    <section class="section" id="popular" aria-labelledby="popular-title">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title" id="popular-title">Хиты продаж</h2>
+          <p class="section__subtitle">Самые популярные комплектующие у наших покупателей.</p>
+        </div>
+        <a class="section__link" href="catalog.html">Смотреть все →</a>
+      </div>
+
+      <div id="hits-root"></div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="section" aria-labelledby="features-title">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title" id="features-title">Почему ByteShop</h2>
+          <p class="section__subtitle">Сервис, который делает апгрейд простым.</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg></span>
+          <h3 class="feature-card__title">Проверенные бренды</h3>
+          <p class="feature-card__text">Только официальные поставки и гарантия производителя.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13 3 4.5 14H11l-1 7 8.5-11H12l1-7Z"/></svg></span>
+          <h3 class="feature-card__title">Быстрая доставка</h3>
+          <p class="feature-card__text">Отправляем заказы в течение 12 часов после оплаты.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M15.5 3.5a5 5 0 0 0-4.8 6.6L3.9 17a2.1 2.1 0 0 0 3 3l6.9-6.8A5 5 0 0 0 20.5 8l-3.2 3.2-2.9-2.9L17.5 5l-2-1.5Z"/></svg></span>
+          <h3 class="feature-card__title">Сборка и настройка</h3>
+          <p class="feature-card__text">Поможем с совместимостью и соберём ПК под ключ.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></svg></span>
+          <h3 class="feature-card__title">Гарантия 3 года</h3>
+          <p class="feature-card__text">На готовые сборки и профессиональную диагностику.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Сборка ПК -->
+    <section class="build-banner" aria-labelledby="build-title">
+      <div class="build-banner__content">
+        <h2 class="build-banner__title" id="build-title">Соберём ПК под ваши задачи</h2>
+        <p class="build-banner__text">
+          Оставьте заявку — подберём комплектующие под бюджет и игры,
+          проверим совместимость и соберём систему с гарантией 3 года.
+        </p>
+        <a class="button button--primary" href="order.html">Заказать сборку →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="index.html">
+          <span class="site-footer__logo-icon" aria-hidden="true">B</span>
+          ByteShop
+        </a>
+        <p class="site-footer__description">
+          Магазин ПК-комплектующих и готовых сборок.
+          Техника для игр, работы и творчества.
+        </p>
+      </div>
+
+      <nav class="site-footer__column" aria-label="Навигация">
+        <p class="site-footer__title">Навигация</p>
+        <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="order.html">Заявка</a></li>
+          <li><a href="about.html">О нас</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__column" aria-label="Каталог">
+        <p class="site-footer__title">Каталог</p>
+        <ul class="site-footer__list">
+          <li><a href="catalog.html">Видеокарты</a></li>
+          <li><a href="catalog.html">Процессоры</a></li>
+          <li><a href="catalog.html">Материнские платы</a></li>
+          <li><a href="catalog.html">Память и SSD</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__column">
+        <p class="site-footer__title">Контакты</p>
+        <address class="site-footer__contacts">
+          <p class="site-footer__contact">
+            <span class="site-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 21c-4.4-4.4-7-7.4-7-10.8a7 7 0 1 1 14 0c0 3.4-2.6 6.4-7 10.8Z"/><path d="M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span>
+            <span>Москва, Волгоградский проспект, 24</span>
+          </p>
+          <p class="site-footer__contact">
+            <span class="site-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5.5 4h3l1.6 4-2.1 1.4a11.5 11.5 0 0 0 5.6 5.6L15 12.9l4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 6.2 2 2 0 0 1 5.5 4Z"/></svg></span>
+            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+          </p>
+          <p class="site-footer__contact">
+            <span class="site-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+            <span>Ежедневно 10:00–20:00</span>
+          </p>
+          <p class="site-footer__contact">
+            <span class="site-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="m4.5 6.5 7.5 5.5 7.5-5.5"/></svg></span>
+            <a href="mailto:support@byteshop.ru">support@byteshop.ru</a>
+          </p>
+        </address>
+
+        <div class="site-footer__social">
+          <a href="#" aria-label="Telegram">Telegram</a>
+          <a href="#" aria-label="VK">VK</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© 2026 ByteShop. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <div id="chat-root"></div>
+
+  <a class="button button--secondary to-top" href="#top">Наверх</a>
+
+  <!-- Модальное окно -->
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <button class="order-dialog__close" id="close-order-dialog" type="button" aria-label="Закрыть окно">
+      <span aria-hidden="true">×</span>
+    </button>
+    <h2 class="order-dialog__title" id="order-dialog-title">Оставить заявку</h2>
+
+    <form class="order-form" id="order-form">
+      <input type="hidden" id="selected-product" name="selected-product">
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-name">Имя</label>
+        <input class="order-form__input" id="order-name" name="name" type="text" minlength="2" autocomplete="name" required>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-phone">Телефон</label>
+        <input class="order-form__input" id="order-phone" name="phone" type="tel" autocomplete="tel" required>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-comment">Комментарий</label>
+        <textarea class="order-form__textarea" id="order-comment" name="comment" rows="3"></textarea>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label order-form__label--checkbox" for="order-consent">
+          <input class="order-form__checkbox" id="order-consent" name="consent" type="checkbox" required>
+          Согласен на обработку данных
+        </label>
+      </div>
+
+      <button class="button button--primary" type="submit">Отправить заявку</button>
+    </form>
+
+    <p class="success-message" id="success-message" role="status" hidden>Заявка отправлена!</p>
+  </dialog>
+
+  <!-- Уведомление -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="assets/features.js"></script>
+</body>
 </html>
